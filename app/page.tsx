@@ -4,7 +4,7 @@ import ScrollReveal from "./components/scroll-reveal";
 import SiteHeader from "./components/site-header";
 
 const skills = ["HTML", "CSS", "JavaScript", "TypeScript", "Java", "Python", "PHP"];
-const tourPhotos = Array.from({ length: 15 }, (_, index) => index + 1);
+const tourPhotos = Array.from({ length: 12 }, (_, index) => index + 1);
 
 const tourHighlights = [
   {
@@ -40,7 +40,7 @@ export default function Home() {
             <h1>Hi, I&apos;m Butch.<br />I make ideas <span>feel real.</span></h1>
             <p className="hero-description">
               A third-year IT student learning to turn curiosity into useful,
-              thoughtful digital experiences—one project at a time.
+              thoughtful digital experiences—one step at a time.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
@@ -53,6 +53,8 @@ export default function Home() {
           </div>
 
           <div className="hero-art">
+            <span className="empty-project-orbit profile-orbit profile-orbit-one" aria-hidden="true" />
+            <span className="empty-project-orbit profile-orbit profile-orbit-two" aria-hidden="true" />
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <div className="hero-art-glow" />
@@ -117,9 +119,9 @@ export default function Home() {
           <div className="certificate-collection">
             <article className="certificate-card" id="certificate">
               <div className="certificate-copy">
-              <p className="eyebrow"><span>03</span> / TOUR COMPLETION</p>
-              <h3>Certificate of Completion</h3>
-              <p>This certificate recognizes the completion of my educational tour in Cebu City.</p>
+                <p className="eyebrow"><span>03</span> / TOUR COMPLETION</p>
+                <h3>Certificate of Completion</h3>
+                <p>This certificate recognizes the completion of my educational tour in Cebu City.</p>
                 <a className="certificate-link" href="/images/certificate.jpg" target="_blank" rel="noreferrer">
                   View certificate <span aria-hidden="true">↗</span>
                 </a>
@@ -214,6 +216,17 @@ export default function Home() {
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M13.5 21v-7.4H16l.4-2.9h-2.9V8.9c0-.8.3-1.4 1.5-1.4h1.5V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8.1v2.9h2.5V21h2.9Z" />
+                </svg>
+              </a>
+              <a
+                aria-label="GitHub profile"
+                className="social-link"
+                href="https://github.com/Rtwo"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.33-3.8-1.33-.51-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.74.4-1.24.72-1.53-2.51-.29-5.15-1.26-5.15-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.68 0c2.16-1.46 3.11-1.16 3.11-1.16.62 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.35-2.64 5.31-5.16 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.78.54A11.25 11.25 0 0 0 12 .75Z" />
                 </svg>
               </a>
             </div>
