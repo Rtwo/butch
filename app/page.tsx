@@ -4,7 +4,7 @@ import ScrollReveal from "./components/scroll-reveal";
 import SiteHeader from "./components/site-header";
 
 const skills = ["HTML", "CSS", "JavaScript", "TypeScript", "Java", "Python", "PHP"];
-const projects = Array.from({ length: 12 }, (_, index) => index + 1);
+const tourPhotos = Array.from({ length: 15 }, (_, index) => index + 1);
 
 const tourHighlights = [
   {
@@ -23,7 +23,7 @@ const tourHighlights = [
     number: "03",
     title: "Seminar day",
     description: "Fresh perspectives, new connections, and plenty to take forward.",
-    icon: "✳",
+    icon: "◎",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function Home() {
             <div className="orbit orbit-two" />
             <div className="hero-art-glow" />
             <PortfolioImage name="prof" alt="Portrait of Butch Reyes" variant="profile" />
-            <div className="orbit-tag orbit-tag-top"><span className="tag-spark">✳</span> DIGITAL CRAFT</div>
+            <div className="orbit-tag orbit-tag-top"><span className="tag-dot" /> DIGITAL CRAFT</div>
             <div className="orbit-tag orbit-tag-bottom"><span className="tag-dot" /> OPEN TO OPPORTUNITIES</div>
             <span className="art-cross art-cross-one">+</span>
             <span className="art-cross art-cross-two">+</span>
@@ -95,7 +95,7 @@ export default function Home() {
           <div className="section-topline">
             <div className="section-heading">
               <p className="eyebrow"><span>02</span> / OUTSIDE THE CLASSROOM</p>
-              <h2>Learning looks good <span>on the move.</span></h2>
+              <h2>Educational tour <span>highlights.</span></h2>
             </div>
             <p className="section-aside">A few moments from my educational tour—new places, new perspectives, and plenty of inspiration.</p>
           </div>
@@ -114,72 +114,76 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="section-note"><span className="note-star">✳</span> The best lessons sometimes happen beyond the screen.</p>
-        </section>
-
-        <section className="section certificate-section reveal" id="certificate">
-          <div className="section-topline">
-            <div className="section-heading">
-              <p className="eyebrow"><span>03</span> / PROOF OF THE JOURNEY</p>
-              <h2>Milestones <span>worth keeping.</span></h2>
-            </div>
-            <p className="section-aside">A little recognition for showing up, staying curious, and learning beyond the classroom.</p>
-          </div>
-          <article className="certificate-card">
-            <a className="certificate-image-wrap" href="/images/certificate.jpg" target="_blank" rel="noreferrer" aria-label="Open certificate image in a new tab">
-              <Image
-                alt="Certificate of completion for Butch Reyes"
-                className="certificate-image"
-                fill
-                sizes="(max-width: 720px) 100vw, 50vw"
-                src="/images/certificate.jpg"
-              />
-              <span className="certificate-zoom" aria-hidden="true">↗</span>
-            </a>
-            <div className="certificate-copy">
-              <p className="project-kicker">EDUCATIONAL TOUR / CEBU CITY</p>
+          <div className="certificate-collection">
+            <article className="certificate-card" id="certificate">
+              <div className="certificate-copy">
+              <p className="eyebrow"><span>03</span> / TOUR COMPLETION</p>
               <h3>Certificate of Completion</h3>
-              <p>Recognizing my participation and completion of the educational tour. An experience full of new places, people, and perspectives.</p>
-              <a className="certificate-link" href="/images/certificate.jpg" target="_blank" rel="noreferrer">
-                View certificate <span aria-hidden="true">↗</span>
+              <p>This certificate recognizes the completion of my educational tour in Cebu City.</p>
+                <a className="certificate-link" href="/images/certificate.jpg" target="_blank" rel="noreferrer">
+                  View certificate <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <a className="certificate-image-wrap" href="/images/certificate.jpg" target="_blank" rel="noreferrer" aria-label="Open certificate image in a new tab">
+                <Image
+                  alt="Certificate of completion for Butch Reyes"
+                  className="certificate-image"
+                  fill
+                  sizes="(max-width: 720px) 100vw, 50vw"
+                  src="/images/certificate.jpg"
+                />
+                <span className="certificate-zoom" aria-hidden="true">↗</span>
               </a>
+            </article>
+            <div className="certificate-photo-heading">
+              <p className="eyebrow"><span>04</span> / TOUR PHOTO ALBUM</p>
+              <h3>Moments from the journey.</h3>
+              <p className="section-aside">A collection of the visits, people, and memories from my educational tour.</p>
             </div>
-          </article>
+            <div className="tour-photo-grid" role="group" aria-label="Educational tour photo highlights">
+              {tourPhotos.map((photo, index) => {
+                const imageName = `R${photo}`;
+                return (
+                  <figure className={`tour-photo-card reveal reveal-delay-${(index % 4) + 1}`} key={imageName}>
+                    <PortfolioImage name={imageName} alt={`Educational tour highlight ${photo}`} />
+                    <figcaption className="tour-photo-caption">
+                      <span>EDUCATIONAL TOUR</span>
+                      <strong>{String(photo).padStart(2, "0")}</strong>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
         <section className="section projects-section reveal" id="projects">
           <div className="section-topline projects-heading">
             <div className="section-heading">
-              <p className="eyebrow"><span>04</span> / A LITTLE OF WHAT I&apos;VE MADE</p>
-              <h2>Projects &amp; <span>snapshots.</span></h2>
+              <p className="eyebrow"><span>05</span> / WORK IN PROGRESS</p>
+              <h2>Projects <span>coming soon.</span></h2>
             </div>
-            <p className="section-aside">A growing collection of class projects, experiments, and moments along the way.</p>
+            <p className="section-aside">I&apos;m still working on my first projects. I&apos;ll share them here when they&apos;re ready.</p>
           </div>
-          <div className="project-grid">
-            {projects.map((project, index) => {
-              const label = `R${project}`;
-              return (
-                <article className={`project-card reveal reveal-delay-${(index % 4) + 1}`} key={project}>
-                  <PortfolioImage name={label} alt={`${label} portfolio photo`} />
-                  <div className="project-info">
-                    <div>
-                      <p className="project-kicker">PROJECT / {String(project).padStart(2, "0")}</p>
-                      <h3>Project {String(project).padStart(2, "0")}</h3>
-                    </div>
-                    <span className="project-arrow" aria-hidden="true">↗</span>
-                  </div>
-                  <p className="project-caption">A highlight from my learning journey.</p>
-                </article>
-              );
-            })}
+          <div className="projects-empty">
+            <div className="empty-project-art" aria-hidden="true">
+              <span className="empty-project-orbit empty-project-orbit-one" />
+              <span className="empty-project-orbit empty-project-orbit-two" />
+              <span className="empty-project-mark">＋</span>
+            </div>
+            <div>
+              <p className="project-kicker">A NEW CHAPTER IS LOADING</p>
+              <h3>No projects to show just yet.</h3>
+              <p>For now, explore the photos and moments from my educational tour.</p>
+              <a className="certificate-link" href="#journey">See tour highlights <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-          <p className="gallery-note"><span className="gallery-note-icon">✳</span> Your project photos are <code>R1.jpg</code> through <code>R12.jpg</code> in <code>public/images/</code>.</p>
         </section>
 
         <section className="contact-section reveal" id="contact">
           <div className="contact-orb" aria-hidden="true">BR</div>
           <div className="contact-copy">
-            <p className="eyebrow"><span>05</span> / YOUR TURN</p>
+            <p className="eyebrow"><span>06</span> / YOUR TURN</p>
             <h2>Have an idea?<br /><span>Let&apos;s make it happen.</span></h2>
             <p>I&apos;m always happy to connect, learn, and talk about what we could create together.</p>
           </div>
@@ -218,7 +222,7 @@ export default function Home() {
 
         <footer className="site-footer">
           <a className="footer-brand" href="#home">BR<span>.</span></a>
-          <p>Designed with curiosity <span aria-hidden="true">✳</span> Built one step at a time.</p>
+          <p>Designed with curiosity <span aria-hidden="true">·</span> Built one step at a time.</p>
           <a className="back-to-top" href="#home">BACK TO TOP <span aria-hidden="true">↑</span></a>
         </footer>
       </main>

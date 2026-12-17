@@ -24,7 +24,7 @@ export default function PortfolioImage({
           <div className="profile-placeholder" aria-hidden="true">BR</div>
         ) : (
           <div className="image-placeholder">
-            <span className="placeholder-spark" aria-hidden="true">✳</span>
+            <span className="placeholder-spark" aria-hidden="true">＋</span>
             <span className="placeholder-name">{name}</span>
             <span className="placeholder-hint">DROP YOUR PHOTO HERE</span>
           </div>
